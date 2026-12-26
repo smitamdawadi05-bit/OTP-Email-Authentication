@@ -125,7 +125,7 @@
     async function sendReq() {
         let e10 = document.getElementById('email').value
         console.log(e10)
-        let f = await fetch('http://localhost:1000/auth/otp',{
+        let f = await fetch('auth/otp',{
             method:"post",
             headers:{
                 "Content-type":"application/json"
