@@ -4,7 +4,7 @@ import { type } from 'node:os'
 
 console.log("Hello User")
 
-mongoose.connect('MONGO_URI=mongodb+srv://smitamdawadi05_db_user:Smit123@cluster0.ftpjkjl.mongodb.net/otpdb')
+mongoose.connect('mongodb+srv://smitamdawadi05_db_user:Smit123@cluster0.ftpjkjl.mongodb.net/otpdb')
 
 const OtpSchema = new mongoose.Schema({
     
