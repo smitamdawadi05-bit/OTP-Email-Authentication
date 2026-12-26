@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+
+
+        @import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+
+        * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        background-image: url('./p1.jpg');
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+        }
+
+        :where(.container, form, .input-field,  header) {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;  
+        }
+
+        .container {
+        background: #fff;
+        padding: 30px 65px;
+        row-gap: 20px;
+        border-radius: 12px;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .container header {
+        height: 65px;
+        width: 65px;
+        border-radius: 50%;
+        font-size: 2.5rem;
+        color: #fff;
+        }
+
+        .container h4 {
+        font-size: 1.25rem;
+        font-weight: 700px;
+        color: #333;
+        }
+
+        form .input-field {
+        flex-direction: row;
+        column-gap: 10px; 
+        }
+
+        .input-field input {
+        height: 45px;
+        width: 42px;
+        border-radius: 6px;
+        border: 1px solid #ddd;
+        outline: none;
+        font-size: 1.125rem;
+        text-align: center;
+        }
+
+        .input-field input:focus {
+        box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .input-field input::-webkit-inner-spin-button, .input-field input::-webkit-outer-spin-button {
+        display: none;
+        }
+
+        form #btn {
+            display: block;
+            width: 100%;
+            font-size: 1rem;
+            border-radius: 6px;
+            margin-top: 25px;
+            padding: 4px 9px;
+            color: #fff;
+            background-color: #333;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+</style>
+<script>
+    function loadSec() {
+        let i = 30;
+        setInterval(()=>{
+            if(i == 0)
+            {
+                document.getElementById('seconds').innerText =  "Timelimit Expire"
+                return
+            }
+            document.getElementById('seconds').innerText =  0 + " : " + i--;
+            //console.log(Date.now())
+        },1000)
+    }
+</script>
+<body onload="loadSec()">
+    <!-- <form >
+        OTP
+        <input type="text" name="otp" id='otp' placeholder="Enter OTP">
+        <br><br>
+       
+        
+         <br><br>
+        <input type="button" value="Submit" >
+    </form> -->
+
+     <div class = "container">
+    <h4>Enter OTP</h4>
+    <form action="" method="post">
+      <div class = "input-field">
+        <input type = "number" class="otp">
+        <input type = "number" class="otp">
+        <input type = "number" class="otp">
+        <input type = "number" class="otp">
+
+        <input type="button" id="btn" value="Verify OTP" onclick="sendReq()">
+      </div>
+      <br>
+      <div style="display: flex;">
+            <span>Remaining Time : </span>
+            <div id="seconds" style="margin-left: 10px;background-color: aqua;"></div>
+        </div>
+    </form>
+  </div>
+
+   
+</body>
+<script>
+
+    async function sendReq() {
+
+        console.log("fds")
+        let otp = document.querySelectorAll('.otp')
+        let str = ''
+
+        for (let i = 0; i < otp.length; i++) {
+            str += otp[i].value
+        }
+
+        console.log(str)
+        let f = await fetch('http://localhost:1000/auth/otpverify',{
+            method:"post",
+            headers:{
+                "Content-type":"application/json"
+            },
+            body:JSON.stringify({userOtp:str})
+        })
+
+        let res = await f.json()
+
+        if(res)
+        alert(res.messageValid)
+
+        console.log(res)
+    }
+
+</script>
+</html>
