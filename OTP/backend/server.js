@@ -28,5 +28,6 @@ console.log(import.meta.url)
 console.log(__dirname)
 app.use(express.static(path.join(__dirname,'../frontend')))
 
+const PORT = process.env.PORT || 1000
 
-app.listen(1000,()=>console.log("Server is running on port 1000"))
+app.listen(PORT,()=>console.log("Server is running on port "+PORT))
